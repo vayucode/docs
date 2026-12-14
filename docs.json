@@ -193,6 +193,7 @@
                   "api-reference/endpoints/customers/delete-customer",
                   "api-reference/endpoints/customers/get-products-consumptions-by-customer-id",
                   "api-reference/endpoints/customers/get-products-consumptions-by-customer-alias",
+                  "api-reference/endpoints/customers/get-customer-quantities",
                   "api-reference/endpoints/customers/get-customer-by-name"
                 ]
               },

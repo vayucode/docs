@@ -203,6 +203,24 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/RefreshContractCreditsRequest"
+    RecordInvoicePaymentRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/RecordInvoicePaymentRequest"
+    UpdateInvoiceDueDateRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UpdateInvoiceDueDateRequest"
+    UpdateInvoiceIssueDateRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UpdateInvoiceIssueDateRequest"
     SubmitCloudUsageRequest:
       required: true
       content:
@@ -342,6 +360,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/GetInvoiceResponse"
+    DeleteInvoiceResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/DeleteInvoiceResponse"
     CreateCustomerRelationResponse:
       description: RequestSuccess
       content:
@@ -530,6 +554,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/GetCustomerByIntegrationIdResponse"
+    GetCustomerQuantitiesResponse:
+      description: response contains the quantities of the customer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetCustomerQuantitiesResponse"
     GetContractByIntegrationIdResponse:
       description: Response contains the contract matching the provided integration id
       content:
@@ -554,6 +584,37 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/RefreshContractCreditsResponse"
+    GetCatalogProductByNameResponse:
+      description: response contains the catalog product matching the provided name
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetCatalogProductByNameResponse"
+    GetCatalogProductByIntegrationIdResponse:
+      description: Response contains the catalog product matching the provided
+        integration id
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetCatalogProductByIntegrationIdResponse"
+    GetMeterByNameResponse:
+      description: response contains the meter matching the provided name
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetMeterByNameResponse"
+    GetMeterByIntegrationIdResponse:
+      description: Response contains the meter matching the provided integration id
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetMeterByIntegrationIdResponse"
+    CancelInvoiceResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/CancelInvoiceResponse"
     InvoicePaymentStatusResponse:
       description: Invoice payment status information including payment status,
         amounts, and dates.
@@ -567,6 +628,30 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ListInvoicesResponse"
+    RecordInvoicePaymentResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/RecordInvoicePaymentResponse"
+    ReissueInvoiceResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ReissueInvoiceResponse"
+    UpdateInvoiceDueDateResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UpdateInvoiceDueDateResponse"
+    UpdateInvoiceIssueDateResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UpdateInvoiceIssueDateResponse"
     GetProductConsumptionResponse:
       description: The response from the get product consumption action
       content:
@@ -745,6 +830,86 @@ components:
         - type
         - code
         - message
+    ActionRefusedErrorResponse:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - invalid_request_error
+        code:
+          type: string
+          description: Specific machine-readable error code
+        message:
+          type: string
+          description: Human-readable error explanation
+        requiredScope:
+          type: string
+          description: Scope the token was missing, present on insufficient_scope errors
+      required:
+        - type
+        - code
+        - message
+    FailedDependencyErrorResponse:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - api_error
+        code:
+          type: string
+          description: Specific machine-readable error code
+        message:
+          type: string
+          description: Human-readable error explanation
+        requiredScope:
+          type: string
+          description: Scope the token was missing, present on insufficient_scope errors
+      required:
+        - type
+        - code
+        - message
+    UnprocessableEntityErrorResponse:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - invalid_request_error
+        code:
+          type: string
+          description: Specific machine-readable error code
+        message:
+          type: string
+          description: Human-readable error explanation
+        requiredScope:
+          type: string
+          description: Scope the token was missing, present on insufficient_scope errors
+      required:
+        - type
+        - code
+        - message
+    ForbiddenErrorResponse:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - permission_error
+        code:
+          type: string
+          description: Specific machine-readable error code
+        message:
+          type: string
+          description: Human-readable error explanation
+        requiredScope:
+          type: string
+          description: Scope the token was missing, present on insufficient_scope errors
+      required:
+        - type
+        - code
+        - message
     CreateCatalogProductRequest:
       type: object
       properties:
@@ -764,6 +929,10 @@ components:
         externalId:
           type: string
           description: The external ID of the catalog product
+        salesForceProductId:
+          type: string
+          nullable: true
+          description: The ID of the catalog product in the Salesforce system
       required:
         - name
     CreateCatalogProductResponse:
@@ -788,6 +957,10 @@ components:
             externalId:
               type: string
               description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
             id:
               type: string
             createdAt:
@@ -827,6 +1000,10 @@ components:
               externalId:
                 type: string
                 description: The external ID of the catalog product
+              salesForceProductId:
+                type: string
+                nullable: true
+                description: The ID of the catalog product in the Salesforce system
               id:
                 type: string
               createdAt:
@@ -872,6 +1049,10 @@ components:
             externalId:
               type: string
               description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
             id:
               type: string
             createdAt:
@@ -906,6 +1087,10 @@ components:
         externalId:
           type: string
           description: The external ID of the catalog product
+        salesForceProductId:
+          type: string
+          nullable: true
+          description: The ID of the catalog product in the Salesforce system
       additionalProperties: false
     UpdateCatalogProductResponse:
       type: object
@@ -929,6 +1114,10 @@ components:
             externalId:
               type: string
               description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
             id:
               type: string
             createdAt:
@@ -966,6 +1155,10 @@ components:
             externalId:
               type: string
               description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
             id:
               type: string
             createdAt:
@@ -1018,21 +1211,6 @@ components:
         - Trial
       description: The lifecycle status of the customer. Defaults to Active when
         omitted on creation.
-    CustomerCloudProviderSettings:
-      type: object
-      nullable: true
-      properties:
-        cloudProvider:
-          type: string
-          enum:
-            - AWS
-            - GCP
-            - Azure
-        cloudProviderMarketplaceId:
-          type: string
-        customerIdentifier:
-          type: string
-      description: Cloud provider settings for the customer
     Address:
       type: object
       nullable: true
@@ -1047,6 +1225,12 @@ components:
           type: string
           nullable: true
         addressText:
+          type: string
+          nullable: true
+        streetName:
+          type: string
+          nullable: true
+        apartment:
           type: string
           nullable: true
         state:
@@ -1073,6 +1257,10 @@ components:
             - Salesforce
             - Paddle
             - Stripe
+            - BigQuery
+            - AwsMarketplaceDirect
+            - Plaid
+            - Redshift
           description: The integration provider. Stripe links are saved on the customer;
             other providers are linked via the integration registry.
         id:
@@ -1141,6 +1329,10 @@ components:
             - Connact
             - Xero
             - Paddle
+            - BigQuery
+            - AwsMarketplaceDirect
+            - Plaid
+            - Redshift
           description: The integration provider (e.g., "Salesforce", "HubSpot")
         integrationEntityType:
           $ref: "#/components/schemas/IntegrationEntityTypes"
@@ -1203,6 +1395,11 @@ components:
             type: string
           default: []
           description: The tax IDs of the customer
+        crmId:
+          type: string
+          nullable: true
+          description: The ID of the customer in the CRM system. When not set directly, it
+            is read from the linked CRM integration (Salesforce, HubSpot).
         status:
           $ref: "#/components/schemas/CustomerStatus"
         taxId:
@@ -1211,7 +1408,20 @@ components:
           description: The tax ID of the customer (deprecated, use taxIds instead)
           deprecated: true
         cloudProviderSettings:
-          $ref: "#/components/schemas/CustomerCloudProviderSettings"
+          type: object
+          nullable: true
+          properties:
+            cloudProvider:
+              type: string
+              enum:
+                - AWS
+                - GCP
+                - Azure
+            cloudProviderMarketplaceId:
+              type: string
+            customerIdentifier:
+              type: string
+          description: Cloud provider settings for the customer
         externalId:
           type: string
           description: The external ID of the customer
@@ -1252,7 +1462,9 @@ components:
             - 30_DAYS
             - 45_DAYS
             - 60_DAYS
+            - 75_DAYS
             - 90_DAYS
+            - 120_DAYS
             - 180_DAYS
           description: The due days of the customer
         currency:
@@ -1329,6 +1541,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -1337,7 +1554,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -1378,7 +1608,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -1470,6 +1702,11 @@ components:
                   type: string
                 default: []
                 description: The tax IDs of the customer
+              crmId:
+                type: string
+                nullable: true
+                description: The ID of the customer in the CRM system. When not set directly, it
+                  is read from the linked CRM integration (Salesforce, HubSpot).
               status:
                 $ref: "#/components/schemas/CustomerStatus"
               taxId:
@@ -1478,7 +1715,20 @@ components:
                 description: The tax ID of the customer (deprecated, use taxIds instead)
                 deprecated: true
               cloudProviderSettings:
-                $ref: "#/components/schemas/CustomerCloudProviderSettings"
+                type: object
+                nullable: true
+                properties:
+                  cloudProvider:
+                    type: string
+                    enum:
+                      - AWS
+                      - GCP
+                      - Azure
+                  cloudProviderMarketplaceId:
+                    type: string
+                  customerIdentifier:
+                    type: string
+                description: Cloud provider settings for the customer
               externalId:
                 type: string
                 description: The external ID of the customer
@@ -1519,7 +1769,9 @@ components:
                   - 30_DAYS
                   - 45_DAYS
                   - 60_DAYS
+                  - 75_DAYS
                   - 90_DAYS
+                  - 120_DAYS
                   - 180_DAYS
                 description: The due days of the customer
               currency:
@@ -1617,6 +1869,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -1625,7 +1882,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -1666,7 +1936,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -1753,6 +2025,11 @@ components:
             type: string
           default: []
           description: The tax IDs of the customer
+        crmId:
+          type: string
+          nullable: true
+          description: The ID of the customer in the CRM system. When not set directly, it
+            is read from the linked CRM integration (Salesforce, HubSpot).
         status:
           $ref: "#/components/schemas/CustomerStatus"
         taxId:
@@ -1761,7 +2038,20 @@ components:
           description: The tax ID of the customer (deprecated, use taxIds instead)
           deprecated: true
         cloudProviderSettings:
-          $ref: "#/components/schemas/CustomerCloudProviderSettings"
+          type: object
+          nullable: true
+          properties:
+            cloudProvider:
+              type: string
+              enum:
+                - AWS
+                - GCP
+                - Azure
+            cloudProviderMarketplaceId:
+              type: string
+            customerIdentifier:
+              type: string
+          description: Cloud provider settings for the customer
         externalId:
           type: string
           description: The external ID of the customer
@@ -1802,7 +2092,9 @@ components:
             - 30_DAYS
             - 45_DAYS
             - 60_DAYS
+            - 75_DAYS
             - 90_DAYS
+            - 120_DAYS
             - 180_DAYS
           description: The due days of the customer
         currency:
@@ -1878,6 +2170,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -1886,7 +2183,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -1927,7 +2237,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -2017,6 +2329,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -2025,7 +2342,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -2066,7 +2396,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -2227,6 +2559,10 @@ components:
               $ref: "#/components/schemas/AggregationMethod"
             filter:
               $ref: "#/components/schemas/Filter"
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the meter in the Salesforce system
             id:
               type: string
             createdAt:
@@ -2262,6 +2598,10 @@ components:
           $ref: "#/components/schemas/AggregationMethod"
         filter:
           $ref: "#/components/schemas/Filter"
+        salesForceProductId:
+          type: string
+          nullable: true
+          description: The ID of the meter in the Salesforce system
       additionalProperties: false
     UpdateMeterResponse:
       type: object
@@ -2284,6 +2624,10 @@ components:
               $ref: "#/components/schemas/AggregationMethod"
             filter:
               $ref: "#/components/schemas/Filter"
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the meter in the Salesforce system
             id:
               type: string
             createdAt:
@@ -2322,6 +2666,10 @@ components:
               $ref: "#/components/schemas/AggregationMethod"
             filter:
               $ref: "#/components/schemas/Filter"
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the meter in the Salesforce system
             id:
               type: string
             createdAt:
@@ -2365,6 +2713,10 @@ components:
                 $ref: "#/components/schemas/AggregationMethod"
               filter:
                 $ref: "#/components/schemas/Filter"
+              salesForceProductId:
+                type: string
+                nullable: true
+                description: The ID of the meter in the Salesforce system
               id:
                 type: string
               createdAt:
@@ -2790,6 +3142,7 @@ components:
                           contract. Defaults to false.
                       seats:
                         type: integer
+                        nullable: true
                         minimum: 0
                         description: The number of seats for this subscription product.
                     required:
@@ -3039,7 +3392,9 @@ components:
               - scheduling
               - pricing
           minItems: 1
-          description: The products that the product group is associated with
+          description: The usage-priced (PER_UNIT or TIERED) products that the product
+            group is associated with. A fixed-priced product cannot be a member
+            of a group; list it under products instead.
         baseAmount:
           type: number
           nullable: true
@@ -3114,6 +3469,567 @@ components:
       required:
         - displayName
         - products
+    PhaseType:
+      type: string
+      nullable: true
+      enum:
+        - Standard
+        - RampUp
+        - GracePeriod
+        - FreeTrial
+        - PriceUpdate
+        - Milestone
+        - Renewal
+        - Upsell
+        - AnnualUplift
+        - Downsell
+      description: The type of the phase. Null for the initial phase.
+    ContractPhaseProduct:
+      allOf:
+        - type: object
+          properties:
+            displayName:
+              type: string
+              description: The display name of the product
+            description:
+              type: string
+              nullable: true
+              description: The description of the product
+            disableDescription:
+              type: boolean
+              nullable: true
+              description: Whether to disable the default description on generated line items
+            scheduling:
+              type: object
+              properties:
+                billingDay:
+                  type: integer
+                  minimum: 1
+                  maximum: 31
+                  default: 1
+                  description: The day of the month that the product is billed
+                duration:
+                  type: object
+                  properties:
+                    unit:
+                      type: string
+                      enum:
+                        - DAY
+                        - WEEK
+                        - MONTH
+                        - YEAR
+                      default: MONTH
+                    value:
+                      type: integer
+                      minimum: 0
+                      maximum: 1000
+                  required:
+                    - unit
+                    - value
+                  description: The duration of the product
+              required:
+                - duration
+              description: The scheduling of the product
+            pricing:
+              oneOf:
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - ONE_TIME
+                    price:
+                      type: number
+                      minimum: 0
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                    isCreditPurchase:
+                      type: boolean
+                      description: "Deprecated. Legacy prepaid-credit marker: sets a fixed Credit
+                        product type and prepayment, but does NOT fund a credit
+                        pool. For the credit pool system, use the contract-level
+                        creditGrants field instead. Defaults to false."
+                      deprecated: true
+                    issuedSeparately:
+                      type: boolean
+                      description: When true, this product is billed on its own invoice instead of
+                        being combined with other products in the same contract.
+                        Defaults to false.
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - CONTRACT_TERMS
+                    price:
+                      type: number
+                      minimum: 0
+                    quantity:
+                      type: integer
+                      minimum: 0
+                      description: The number of units this term is charged for. When set, `price` is
+                        the rate per unit and the term is worth price x
+                        quantity. Leave unset for a flat fee.
+                    installments:
+                      type: array
+                      nullable: true
+                      items:
+                        type: object
+                        properties:
+                          installmentDate:
+                            type: string
+                            format: date-time
+                          amount:
+                            type: number
+                            minimum: 0
+                        required:
+                          - installmentDate
+                          - amount
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - SUBSCRIPTION
+                    price:
+                      type: number
+                      minimum: 0
+                    subscriptionCadence:
+                      type: object
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                    issuedSeparately:
+                      type: boolean
+                      description: When true, this product is billed on its own invoice instead of
+                        being combined with other products in the same contract.
+                        Defaults to false.
+                    seats:
+                      type: integer
+                      nullable: true
+                      minimum: 0
+                      description: The number of seats for this subscription product.
+                  required:
+                    - type
+                    - price
+                    - subscriptionCadence
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - TIERED
+                    tiers:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          fromInclusive:
+                            type: number
+                            minimum: 0
+                          toExclusive:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          rate:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          flatFee:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          packageSize:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                        required:
+                          - fromInclusive
+                    subscriptionCadence:
+                      type: object
+                      nullable: true
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                    autoUpgrade:
+                      type: boolean
+                      nullable: true
+                    prorate:
+                      type: boolean
+                      nullable: true
+                    isRevShare:
+                      type: boolean
+                      nullable: true
+                    baseAmount:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                    usageReset:
+                      $ref: "#/components/schemas/ExternalUsageReset"
+                  required:
+                    - type
+                    - tiers
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - PER_UNIT
+                    price:
+                      type: number
+                      minimum: 0
+                    chunkSize:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                      exclusiveMinimum: true
+                    usageReset:
+                      $ref: "#/components/schemas/ExternalUsageReset"
+                    baseAmount:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - FIXED_DEDUCTION
+                    amountToDeduct:
+                      type: number
+                      minimum: 0
+                      description: The fixed amount to deduct
+                    installments:
+                      type: integer
+                      minimum: 0
+                      description: The number of installments to spread the deduction over
+                  required:
+                    - type
+                    - amountToDeduct
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - PERCENTAGE_DEDUCTION
+                    percentageToDeduct:
+                      type: number
+                      minimum: 0
+                      description: The percentage to deduct
+                    installments:
+                      type: integer
+                      minimum: 0
+                      description: The number of installments to spread the deduction over
+                  required:
+                    - type
+                    - percentageToDeduct
+              description: The pricing of the product
+            catalogProductId:
+              type: string
+              nullable: true
+              description: The id of the a product from the catalog to connect the contract
+                product to
+            productErpId:
+              type: string
+              nullable: true
+              description: The id of the product in NetSuite ERP
+            nsClass:
+              type: string
+              nullable: true
+              description: The class of the product in NetSuite ERP
+            nsClassId:
+              type: string
+              nullable: true
+              description: The id of the class of the product in NetSuite ERP
+            externalIntegrations:
+              type: array
+              nullable: true
+              items:
+                $ref: "#/components/schemas/ProductExternalIntegration"
+              description: Links the product to matching products in V3 integrations (e.g.
+                Paddle). For each entry, the product is linked to that external
+                integration after the contract is created, so invoices for this
+                product are exported to it. At most one entry per provider.
+                Currently only Paddle is supported.
+            commitment:
+              type: object
+              nullable: true
+              properties:
+                units:
+                  type: number
+                  minimum: 0
+                  description: Units to commit the customer for
+                price:
+                  type: number
+                  nullable: true
+                  minimum: 0
+                  description: Price to charge the customer for the committed units
+                type:
+                  type: string
+                  enum:
+                    - PRICE
+                    - UNITS
+                  default: UNITS
+                  description: The type of commitment. UNITS means the commitment amount is in
+                    units, PRICE means it is a monetary value. Defaults to
+                    UNITS.
+                scheduling:
+                  type: object
+                  nullable: true
+                  properties:
+                    billingDay:
+                      type: integer
+                      minimum: 1
+                      maximum: 31
+                      default: 1
+                      description: The day of the month for the commitment scheduling
+                    duration:
+                      type: object
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                      description: The duration of the commitment scheduling cycle. Unit must be MONTH
+                        or YEAR.
+                  required:
+                    - duration
+                  description: Scheduling for recurring commitment. Duration unit must be MONTH or
+                    YEAR.
+                overageStrategy:
+                  $ref: "#/components/schemas/ExternalOverageStrategy"
+              required:
+                - units
+              description: The commitment of the product
+            paymentTerm:
+              $ref: "#/components/schemas/PaymentTerm"
+            isCalendarAligned:
+              type: boolean
+              description: Whether the invoicing period should be calendar aligned. If not
+                provided, it will default to false. ONE_TIME and
+                COMMERCIAL_TERMS pricing models cannot be calendar aligned. This
+                field is ignored if the product is part of a ProductGroup.
+            cloudProviderSettings:
+              $ref: "#/components/schemas/ProductCloudProviderSettings"
+            consumesCreditProductIds:
+              type: array
+              nullable: true
+              items:
+                type: string
+                pattern: ^[0-9a-fA-F]{24}$
+              description: IDs of credit products whose pools are drawn down when this usage
+                product is invoiced. Each ID matches the creditProductId of a
+                credit grant on the same contract that funds the pool. Pools are
+                drawn in the order listed. If omitted, no credits are applied
+                and the product is billed at full price. Not supported inside
+                productGroups.
+          required:
+            - displayName
+            - scheduling
+            - pricing
+        - type: object
+          properties:
+            productId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the contract product. It stays the same across the phases
+                of a contract.
+          required:
+            - productId
+    ContractPhaseProductGroup:
+      allOf:
+        - $ref: "#/components/schemas/ProductGroup"
+        - type: object
+          properties:
+            productId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the contract product. It stays the same across the phases
+                of a contract.
+          required:
+            - productId
+    ContractPhase:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the phase. Null for the initial phase, which starts with
+            the contract.
+        name:
+          type: string
+          nullable: true
+          description: The name of the phase. Null for the initial phase and for phases
+            without a name.
+        label:
+          $ref: "#/components/schemas/PhaseType"
+        startDate:
+          type: string
+          description: The date the terms of the phase take effect
+          format: date-time
+        endDate:
+          type: string
+          nullable: true
+          description: "The last moment the terms of the phase apply: right before the
+            next phase starts, or the end date of the contract for the last
+            phase"
+          format: date-time
+        isCurrent:
+          type: boolean
+          description: Whether the phase is the one in effect now
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhaseProduct"
+          description: The products of the contract as they stand in this phase
+        productGroups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhaseProductGroup"
+          description: The product groups of the contract as they stand in this phase
+      required:
+        - id
+        - name
+        - label
+        - startDate
+        - isCurrent
+        - products
+        - productGroups
     ContractStatus:
       type: string
       enum:
@@ -3126,6 +4042,22 @@ components:
         - PendingTermination
         - Error
       description: The status of the contract
+    ContractAttachmentInput:
+      type: object
+      properties:
+        fileName:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: The name of the file, including its extension
+          example: MSA-signed.pdf
+        content:
+          type: string
+          minLength: 1
+          description: The base64-encoded content of the PDF file
+      required:
+        - fileName
+        - content
     GetContractResponse:
       type: object
       properties:
@@ -3395,6 +4327,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -3660,6 +4593,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -3707,6 +4649,16 @@ components:
               description: A caller-owned external id for the contract. Once set, the contract
                 can be fetched or deleted by passing this value in place of the
                 Vayu id on the /contracts/{contractId} endpoints.
+            attachments:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractAttachmentInput"
+              maxItems: 10
+              description: PDF files to attach to the contract, as base64-encoded content.
+                Accepted only when creating a contract and never returned in
+                responses. PDF files only, at most 10 files and at most 4 MB in
+                total.
+              writeOnly: true
             id:
               type: string
             createdAt:
@@ -3992,6 +4944,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -4257,6 +5210,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -4304,6 +5266,16 @@ components:
               description: A caller-owned external id for the contract. Once set, the contract
                 can be fetched or deleted by passing this value in place of the
                 Vayu id on the /contracts/{contractId} endpoints.
+            attachments:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractAttachmentInput"
+              maxItems: 10
+              description: PDF files to attach to the contract, as base64-encoded content.
+                Accepted only when creating a contract and never returned in
+                responses. PDF files only, at most 10 files and at most 4 MB in
+                total.
+              writeOnly: true
             id:
               type: string
             createdAt:
@@ -4589,6 +5561,7 @@ components:
                           contract. Defaults to false.
                       seats:
                         type: integer
+                        nullable: true
                         minimum: 0
                         description: The number of seats for this subscription product.
                     required:
@@ -4854,6 +5827,15 @@ components:
           description: Product groups are list of products that can be grouped as a single
             line item with shared settings like ERP settings, commitment
             settings, etc.
+        phases:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhase"
+          description: The phases of the contract in chronological order, each with the
+            products as they stand in that phase. The first entry is the initial
+            phase, which starts with the contract. Returned only by GET
+            /contracts/{contractId}; ignored when creating a contract.
+          readOnly: true
         accountManager:
           type: string
           nullable: true
@@ -4901,6 +5883,16 @@ components:
           description: A caller-owned external id for the contract. Once set, the contract
             can be fetched or deleted by passing this value in place of the Vayu
             id on the /contracts/{contractId} endpoints.
+        attachments:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractAttachmentInput"
+          maxItems: 10
+          description: PDF files to attach to the contract, as base64-encoded content.
+            Accepted only when creating a contract and never returned in
+            responses. PDF files only, at most 10 files and at most 4 MB in
+            total.
+          writeOnly: true
       required:
         - startDate
         - customerId
@@ -5173,6 +6165,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -5438,6 +6431,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -5485,6 +6487,16 @@ components:
               description: A caller-owned external id for the contract. Once set, the contract
                 can be fetched or deleted by passing this value in place of the
                 Vayu id on the /contracts/{contractId} endpoints.
+            attachments:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractAttachmentInput"
+              maxItems: 10
+              description: PDF files to attach to the contract, as base64-encoded content.
+                Accepted only when creating a contract and never returned in
+                responses. PDF files only, at most 10 files and at most 4 MB in
+                total.
+              writeOnly: true
             id:
               type: string
             createdAt:
@@ -5823,6 +6835,14 @@ components:
           required:
             - name
       description: The payment information of the invoice
+    InvoiceReviewStatus:
+      type: string
+      enum:
+        - Draft
+        - Approved
+        - InReview
+        - Future
+      description: The review status of the invoice
     Period:
       type: object
       properties:
@@ -5866,9 +6886,79 @@ components:
             - creditsUsed
             - tax
           description: The revenue breakdown of the line item
+        productName:
+          type: string
+          description: The name of the product on the line
+        description:
+          type: string
+          description: The description shown on the line
+        servicePeriod:
+          allOf:
+            - $ref: "#/components/schemas/Period"
+            - description: The service period the line covers
       required:
         - invoiceId
         - revenueBreakdown
+    InvoicePayment:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The id of the payment
+        date:
+          type: string
+          description: The date of the payment
+          format: date-time
+        amount:
+          type: number
+          description: The amount of the payment
+        currency:
+          allOf:
+            - $ref: "#/components/schemas/Currency"
+            - description: The currency of the payment
+        paymentMethod:
+          type: string
+          description: The method the payment was made with
+        status:
+          type: string
+          description: The status of the payment
+      required:
+        - id
+        - date
+        - amount
+        - currency
+    InvoiceIntegration:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - NetSuite
+            - QuickBooks
+            - Morning
+            - Hubspot
+            - Anrok
+            - Snowflake
+            - Connact
+            - Xero
+            - Salesforce
+            - Paddle
+            - Stripe
+            - BigQuery
+            - AwsMarketplaceDirect
+            - Plaid
+            - Redshift
+          description: The external system the invoice was exported to
+        id:
+          type: string
+          description: The id of the invoice in the external system
+        name:
+          type: string
+          description: The document number of the invoice in the external system, when
+            available
+      required:
+        - type
+        - id
     GetInvoiceResponse:
       type: object
       properties:
@@ -5920,6 +7010,20 @@ components:
               nullable: true
               description: The due date of the invoice
               format: date-time
+            invoiceNumber:
+              type: string
+              description: The number of the invoice
+            reviewStatus:
+              $ref: "#/components/schemas/InvoiceReviewStatus"
+            approvedAt:
+              type: string
+              description: The date the invoice was approved
+              format: date-time
+            issuedAt:
+              type: string
+              nullable: true
+              description: The date the invoice was issued
+              format: date-time
             accountId:
               type: string
               description: The id of the account that the invoice is associated with
@@ -5929,9 +7033,40 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/LineItem"
+            payments:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoicePayment"
+              description: The payments recorded for the invoice, including failed and pending
+                ones; use status to filter
             amount:
               type: number
               description: The total amount of the invoice
+            purchaseOrder:
+              type: string
+              description: The purchase order of the invoice
+            notes:
+              type: string
+              description: The notes (memo) of the invoice
+            contractName:
+              type: string
+              description: The name of the plan the contract of the invoice is based on
+            customFieldValues:
+              type: array
+              items:
+                $ref: "#/components/schemas/CustomFieldValue"
+              description: The custom field values of the invoice's customer and contract.
+                Customer field names are prefixed with customer_ and contract
+                field names with contract_.
+            externalIntegration:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoiceIntegration"
+              description: External systems the invoice was exported to. Each entry carries
+                the provider, the id of the invoice in that system and, when
+                available, its document number there. An empty list means the
+                invoice was not exported; the field is omitted when the lookup
+                is temporarily unavailable.
             isTrial:
               type: boolean
               description: Whether the invoice belongs to a trial contract
@@ -5949,14 +7084,158 @@ components:
             - revenueBreakdown
             - billingStatus
             - dueDate
+            - reviewStatus
+            - issuedAt
             - accountId
             - billingCycle
             - lineItems
+            - payments
             - amount
             - isTrial
             - id
             - createdAt
             - updatedAt
+      required:
+        - invoice
+    DeleteInvoiceResponse:
+      type: object
+      properties:
+        invoice:
+          type: object
+          properties:
+            customerId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the customer that the invoice is associated with
+            contractId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the contract that the invoice is associated with
+            name:
+              type: string
+              minLength: 1
+              description: The name of the invoice, usually a description of the billing
+                period
+            revenueBreakdown:
+              type: object
+              properties:
+                total:
+                  type: number
+                subtotal:
+                  type: number
+                overage:
+                  type: number
+                discount:
+                  type: number
+                creditsUsed:
+                  type: number
+                tax:
+                  type: number
+              required:
+                - total
+                - subtotal
+                - overage
+                - discount
+                - creditsUsed
+                - tax
+              description: The breakdown of the revenue for the invoice
+            billingStatus:
+              $ref: "#/components/schemas/InvoiceBillingStatus"
+            paymentInfo:
+              $ref: "#/components/schemas/PaymentInfo"
+            dueDate:
+              type: string
+              nullable: true
+              description: The due date of the invoice
+              format: date-time
+            invoiceNumber:
+              type: string
+              description: The number of the invoice
+            reviewStatus:
+              $ref: "#/components/schemas/InvoiceReviewStatus"
+            approvedAt:
+              type: string
+              description: The date the invoice was approved
+              format: date-time
+            issuedAt:
+              type: string
+              nullable: true
+              description: The date the invoice was issued
+              format: date-time
+            accountId:
+              type: string
+              description: The id of the account that the invoice is associated with
+            billingCycle:
+              $ref: "#/components/schemas/Period"
+            lineItems:
+              type: array
+              items:
+                $ref: "#/components/schemas/LineItem"
+            payments:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoicePayment"
+              description: The payments recorded for the invoice, including failed and pending
+                ones; use status to filter
+            amount:
+              type: number
+              description: The total amount of the invoice
+            purchaseOrder:
+              type: string
+              description: The purchase order of the invoice
+            notes:
+              type: string
+              description: The notes (memo) of the invoice
+            contractName:
+              type: string
+              description: The name of the plan the contract of the invoice is based on
+            customFieldValues:
+              type: array
+              items:
+                $ref: "#/components/schemas/CustomFieldValue"
+              description: The custom field values of the invoice's customer and contract.
+                Customer field names are prefixed with customer_ and contract
+                field names with contract_.
+            externalIntegration:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoiceIntegration"
+              description: External systems the invoice was exported to. Each entry carries
+                the provider, the id of the invoice in that system and, when
+                available, its document number there. An empty list means the
+                invoice was not exported; the field is omitted when the lookup
+                is temporarily unavailable.
+            isTrial:
+              type: boolean
+              description: Whether the invoice belongs to a trial contract
+            id:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+            deletedAt:
+              type: string
+          required:
+            - customerId
+            - name
+            - revenueBreakdown
+            - billingStatus
+            - dueDate
+            - reviewStatus
+            - issuedAt
+            - accountId
+            - billingCycle
+            - lineItems
+            - payments
+            - amount
+            - isTrial
+            - id
+            - createdAt
+            - updatedAt
+            - deletedAt
       required:
         - invoice
     CustomerRelationType:
@@ -5966,6 +7245,7 @@ components:
         - accumulateCharges
         - erpInvoiceSyncOnBehalfParent
         - billToParent
+        - reportingOnly
       default: accumulateUsage
       description: Relation type between parent and child customer. Defaults to
         accumulateUsage.
@@ -6115,11 +7395,42 @@ components:
           nullable: true
         billingDate:
           $ref: "#/components/schemas/BillingDate"
+        renewalDuration:
+          type: number
+          nullable: true
+          description: months each automatic renewal runs for; the term before it when not
+            stated
+        renewsUpToNTimes:
+          type: number
+          nullable: true
+          description: how many times the contract renews automatically; no limit when not
+            stated
       required:
         - billingInterval
         - duration
         - paymentTerm
         - autoRenewal
+    PlanBillingDataInput:
+      allOf:
+        - $ref: "#/components/schemas/PlanBillingData"
+        - type: object
+          properties:
+            renewalDuration:
+              type: integer
+              nullable: true
+              minimum: 0
+              exclusiveMinimum: true
+              maximum: 84
+              description: months each automatic renewal runs for; the term before it when not
+                stated
+            renewsUpToNTimes:
+              type: integer
+              nullable: true
+              minimum: 0
+              exclusiveMinimum: true
+              maximum: 100
+              description: how many times the contract renews automatically; no limit when not
+                stated
       description: The billing data of the plan. The billing data contains the billing
         interval, the plan duration the payment terms and auto renewal, and the
         billing method.
@@ -6136,7 +7447,7 @@ components:
             status:
               $ref: "#/components/schemas/PlanStatus"
             billingData:
-              $ref: "#/components/schemas/PlanBillingData"
+              $ref: "#/components/schemas/PlanBillingDataInput"
             externalId:
               type: string
               nullable: true
@@ -6173,7 +7484,7 @@ components:
             status:
               $ref: "#/components/schemas/PlanStatus"
             billingData:
-              $ref: "#/components/schemas/PlanBillingData"
+              $ref: "#/components/schemas/PlanBillingDataInput"
             externalId:
               type: string
               nullable: true
@@ -6215,7 +7526,7 @@ components:
               status:
                 $ref: "#/components/schemas/PlanStatus"
               billingData:
-                $ref: "#/components/schemas/PlanBillingData"
+                $ref: "#/components/schemas/PlanBillingDataInput"
               externalId:
                 type: string
                 nullable: true
@@ -6254,6 +7565,7 @@ components:
         - Contract
         - Invoice
         - LineItem
+        - Product
       description: The Vayu entity this field applies to
     CreateCustomFieldRequest:
       type: object
@@ -6282,6 +7594,10 @@ components:
             - Connact
             - Xero
             - Paddle
+            - BigQuery
+            - AwsMarketplaceDirect
+            - Plaid
+            - Redshift
           description: The integration provider (e.g., "Salesforce", "HubSpot")
         integrationEntityType:
           allOf:
@@ -6332,6 +7648,10 @@ components:
                 - Connact
                 - Xero
                 - Paddle
+                - BigQuery
+                - AwsMarketplaceDirect
+                - Plaid
+                - Redshift
               description: The integration provider (e.g., "Salesforce", "HubSpot")
             integrationEntityType:
               allOf:
@@ -6397,6 +7717,10 @@ components:
                   - Connact
                   - Xero
                   - Paddle
+                  - BigQuery
+                  - AwsMarketplaceDirect
+                  - Plaid
+                  - Redshift
                 description: The integration provider (e.g., "Salesforce", "HubSpot")
               integrationEntityType:
                 allOf:
@@ -6468,6 +7792,10 @@ components:
                 - Connact
                 - Xero
                 - Paddle
+                - BigQuery
+                - AwsMarketplaceDirect
+                - Plaid
+                - Redshift
               description: The integration provider (e.g., "Salesforce", "HubSpot")
             integrationEntityType:
               allOf:
@@ -6528,6 +7856,10 @@ components:
             - Connact
             - Xero
             - Paddle
+            - BigQuery
+            - AwsMarketplaceDirect
+            - Plaid
+            - Redshift
           description: The integration provider (e.g., "Salesforce", "HubSpot")
         integrationEntityType:
           allOf:
@@ -6575,6 +7907,10 @@ components:
                 - Connact
                 - Xero
                 - Paddle
+                - BigQuery
+                - AwsMarketplaceDirect
+                - Plaid
+                - Redshift
               description: The integration provider (e.g., "Salesforce", "HubSpot")
             integrationEntityType:
               allOf:
@@ -6638,6 +7974,10 @@ components:
                 - Connact
                 - Xero
                 - Paddle
+                - BigQuery
+                - AwsMarketplaceDirect
+                - Plaid
+                - Redshift
               description: The integration provider (e.g., "Salesforce", "HubSpot")
             integrationEntityType:
               allOf:
@@ -6851,6 +8191,10 @@ components:
           $ref: "#/components/schemas/AggregationMethod"
         filter:
           $ref: "#/components/schemas/Filter"
+        salesForceProductId:
+          type: string
+          nullable: true
+          description: The ID of the meter in the Salesforce system
       required:
         - name
         - eventName
@@ -7665,6 +9009,10 @@ components:
         - Connact
         - Xero
         - Paddle
+        - BigQuery
+        - AwsMarketplaceDirect
+        - Plaid
+        - Redshift
     SyncStatus:
       type: string
       enum:
@@ -7833,10 +9181,21 @@ components:
       type: string
       enum:
         - AnonymousCustomer
+        - CustomerUpdated
+        - CustomerDeleted
         - Overage
         - UpcomingRenewal
         - ContractExpired
+        - ContractUpdated
+        - ContractDeleted
+        - ContractRenewed
+        - ContractExtended
         - InvoiceApproved
+        - InvoiceCreated
+        - InvoiceDeleted
+        - InvoiceReviewStatusChanged
+        - InvoiceSynced
+        - InvoiceUpdated
         - CustomerPortalLinkSent
         - NewCustomerWithoutContract
         - MonthEndReport
@@ -7853,11 +9212,17 @@ components:
         - CreditPoolThresholdCrossed
         - CreditPoolIncreased
         - PaymentFailed
+        - PaymentCreated
+        - InvoicePartiallyPaid
         - CustomerCreated
         - ContractCreated
         - InvoiceIssueDateArrived
+        - InvoicePastDue
+        - InvoiceIssueDateApproaching
+        - ContractExpirationApproaching
         - MeteringHealthDegraded
         - EventsIngestionStopped
+        - CustomerRelationConflict
         - PingTest
     WebhookSubscribeRequest:
       type: object
@@ -7870,6 +9235,13 @@ components:
           type: number
         recurringThreshold:
           type: number
+        days:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+          minItems: 1
+          maxItems: 30
       required:
         - callbackUrl
         - eventType
@@ -7910,6 +9282,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -7918,7 +9295,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -7959,7 +9349,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -8113,6 +9505,11 @@ components:
                 type: string
               default: []
               description: The tax IDs of the customer
+            crmId:
+              type: string
+              nullable: true
+              description: The ID of the customer in the CRM system. When not set directly, it
+                is read from the linked CRM integration (Salesforce, HubSpot).
             status:
               $ref: "#/components/schemas/CustomerStatus"
             taxId:
@@ -8121,7 +9518,20 @@ components:
               description: The tax ID of the customer (deprecated, use taxIds instead)
               deprecated: true
             cloudProviderSettings:
-              $ref: "#/components/schemas/CustomerCloudProviderSettings"
+              type: object
+              nullable: true
+              properties:
+                cloudProvider:
+                  type: string
+                  enum:
+                    - AWS
+                    - GCP
+                    - Azure
+                cloudProviderMarketplaceId:
+                  type: string
+                customerIdentifier:
+                  type: string
+              description: Cloud provider settings for the customer
             externalId:
               type: string
               description: The external ID of the customer
@@ -8162,7 +9572,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -8213,6 +9625,64 @@ components:
             - id
             - createdAt
             - updatedAt
+    CustomerQuantity:
+      type: object
+      properties:
+        contractId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the contract the product is a part of
+        contractCrmId:
+          type: string
+          nullable: true
+          description: The id of the contract in the CRM system, for example the id of the
+            HubSpot deal it was imported from. Currently read from HubSpot only;
+            null for a contract that was not imported from it.
+        productId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the product on the contract. Tells apart two products of
+            a contract that have the same name.
+        productName:
+          type: string
+          description: The name of the product in the current phase of the contract, or
+            the name of its pricing when the product has no name
+          example: Appraisals
+        quantity:
+          type: number
+          description: "The number of seats the current billing period is billed for: the
+            higher of the seats the contract states and the usage of the period
+            so far. The usage is aggregated from the daily measurements with the
+            operator of the meter that measures the product and rounded up."
+          example: 75
+        periodStart:
+          type: string
+          description: The start of the current billing period of the product
+          format: date-time
+        periodEnd:
+          type: string
+          description: The end of the current billing period of the product
+          format: date-time
+      required:
+        - contractId
+        - contractCrmId
+        - productId
+        - productName
+        - quantity
+        - periodStart
+        - periodEnd
+    GetCustomerQuantitiesResponse:
+      type: object
+      properties:
+        quantities:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomerQuantity"
+          description: One entry for each product of an active contract of the customer
+            that bills seats measured by a meter. Empty when the customer has
+            none.
+      required:
+        - quantities
     GetContractByIntegrationIdResponse:
       type: object
       properties:
@@ -8482,6 +9952,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -8747,6 +10218,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -8794,6 +10274,16 @@ components:
               description: A caller-owned external id for the contract. Once set, the contract
                 can be fetched or deleted by passing this value in place of the
                 Vayu id on the /contracts/{contractId} endpoints.
+            attachments:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractAttachmentInput"
+              maxItems: 10
+              description: PDF files to attach to the contract, as base64-encoded content.
+                Accepted only when creating a contract and never returned in
+                responses. PDF files only, at most 10 files and at most 4 MB in
+                total.
+              writeOnly: true
             id:
               type: string
             createdAt:
@@ -9079,6 +10569,7 @@ components:
                                 contract. Defaults to false.
                             seats:
                               type: integer
+                              nullable: true
                               minimum: 0
                               description: The number of seats for this subscription product.
                           required:
@@ -9345,6 +10836,16 @@ components:
                 description: Product groups are list of products that can be grouped as a single
                   line item with shared settings like ERP settings, commitment
                   settings, etc.
+              phases:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContractPhase"
+                description: The phases of the contract in chronological order, each with the
+                  products as they stand in that phase. The first entry is the
+                  initial phase, which starts with the contract. Returned only
+                  by GET /contracts/{contractId}; ignored when creating a
+                  contract.
+                readOnly: true
               accountManager:
                 type: string
                 nullable: true
@@ -9392,6 +10893,16 @@ components:
                 description: A caller-owned external id for the contract. Once set, the contract
                   can be fetched or deleted by passing this value in place of
                   the Vayu id on the /contracts/{contractId} endpoints.
+              attachments:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContractAttachmentInput"
+                maxItems: 10
+                description: PDF files to attach to the contract, as base64-encoded content.
+                  Accepted only when creating a contract and never returned in
+                  responses. PDF files only, at most 10 files and at most 4 MB
+                  in total.
+                writeOnly: true
               id:
                 type: string
               createdAt:
@@ -9470,6 +10981,299 @@ components:
           description: The identifier of the contract whose credit grants were refreshed
       required:
         - contractId
+    GetCatalogProductByNameResponse:
+      type: object
+      properties:
+        catalogProduct:
+          type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              description: The name of the catalog product
+            description:
+              type: string
+              description: The description of the catalog product
+            productCode:
+              type: string
+              description: The product code of the catalog product
+            disableDescription:
+              type: boolean
+              description: Whether to disable the default description on generated line items
+            externalId:
+              type: string
+              description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
+            id:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+          required:
+            - name
+            - id
+            - createdAt
+            - updatedAt
+          description: The catalog product matching the provided name
+      required:
+        - catalogProduct
+    GetCatalogProductByIntegrationIdResponse:
+      type: object
+      properties:
+        catalogProduct:
+          type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              description: The name of the catalog product
+            description:
+              type: string
+              description: The description of the catalog product
+            productCode:
+              type: string
+              description: The product code of the catalog product
+            disableDescription:
+              type: boolean
+              description: Whether to disable the default description on generated line items
+            externalId:
+              type: string
+              description: The external ID of the catalog product
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the catalog product in the Salesforce system
+            id:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+          required:
+            - name
+            - id
+            - createdAt
+            - updatedAt
+    GetMeterByNameResponse:
+      type: object
+      properties:
+        meter:
+          type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              description: The name of the meter
+            eventName:
+              type: string
+              minLength: 1
+              description: The name of the event that the meter is tracking.
+            productCode:
+              type: string
+              description: The product code of the meter
+            aggregationMethod:
+              $ref: "#/components/schemas/AggregationMethod"
+            filter:
+              $ref: "#/components/schemas/Filter"
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the meter in the Salesforce system
+            id:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+          required:
+            - name
+            - eventName
+            - aggregationMethod
+            - id
+            - createdAt
+            - updatedAt
+          description: The meter matching the provided name
+      required:
+        - meter
+    GetMeterByIntegrationIdResponse:
+      type: object
+      properties:
+        meter:
+          type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              description: The name of the meter
+            eventName:
+              type: string
+              minLength: 1
+              description: The name of the event that the meter is tracking.
+            productCode:
+              type: string
+              description: The product code of the meter
+            aggregationMethod:
+              $ref: "#/components/schemas/AggregationMethod"
+            filter:
+              $ref: "#/components/schemas/Filter"
+            salesForceProductId:
+              type: string
+              nullable: true
+              description: The ID of the meter in the Salesforce system
+            id:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+          required:
+            - name
+            - eventName
+            - aggregationMethod
+            - id
+            - createdAt
+            - updatedAt
+    Invoice:
+      type: object
+      properties:
+        customerId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the customer that the invoice is associated with
+        contractId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the contract that the invoice is associated with
+        name:
+          type: string
+          minLength: 1
+          description: The name of the invoice, usually a description of the billing period
+        revenueBreakdown:
+          type: object
+          properties:
+            total:
+              type: number
+            subtotal:
+              type: number
+            overage:
+              type: number
+            discount:
+              type: number
+            creditsUsed:
+              type: number
+            tax:
+              type: number
+          required:
+            - total
+            - subtotal
+            - overage
+            - discount
+            - creditsUsed
+            - tax
+          description: The breakdown of the revenue for the invoice
+        billingStatus:
+          $ref: "#/components/schemas/InvoiceBillingStatus"
+        paymentInfo:
+          $ref: "#/components/schemas/PaymentInfo"
+        dueDate:
+          type: string
+          nullable: true
+          description: The due date of the invoice
+          format: date-time
+        invoiceNumber:
+          type: string
+          description: The number of the invoice
+        reviewStatus:
+          $ref: "#/components/schemas/InvoiceReviewStatus"
+        approvedAt:
+          type: string
+          description: The date the invoice was approved
+          format: date-time
+        issuedAt:
+          type: string
+          nullable: true
+          description: The date the invoice was issued
+          format: date-time
+        accountId:
+          type: string
+          description: The id of the account that the invoice is associated with
+        billingCycle:
+          $ref: "#/components/schemas/Period"
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        payments:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoicePayment"
+          description: The payments recorded for the invoice, including failed and pending
+            ones; use status to filter
+        amount:
+          type: number
+          description: The total amount of the invoice
+        purchaseOrder:
+          type: string
+          description: The purchase order of the invoice
+        notes:
+          type: string
+          description: The notes (memo) of the invoice
+        contractName:
+          type: string
+          description: The name of the plan the contract of the invoice is based on
+        customFieldValues:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomFieldValue"
+          description: The custom field values of the invoice's customer and contract.
+            Customer field names are prefixed with customer_ and contract field
+            names with contract_.
+        externalIntegration:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceIntegration"
+          description: External systems the invoice was exported to. Each entry carries
+            the provider, the id of the invoice in that system and, when
+            available, its document number there. An empty list means the
+            invoice was not exported; the field is omitted when the lookup is
+            temporarily unavailable.
+        isTrial:
+          type: boolean
+          description: Whether the invoice belongs to a trial contract
+      required:
+        - customerId
+        - name
+        - revenueBreakdown
+        - billingStatus
+        - dueDate
+        - reviewStatus
+        - issuedAt
+        - accountId
+        - billingCycle
+        - lineItems
+        - payments
+        - amount
+        - isTrial
+      description: The cancelled invoice
+    CancelInvoiceResponse:
+      type: object
+      properties:
+        invoice:
+          $ref: "#/components/schemas/Invoice"
+      required:
+        - invoice
     InvoicePaymentStatusResponse:
       type: object
       properties:
@@ -9551,6 +11355,20 @@ components:
                 nullable: true
                 description: The due date of the invoice
                 format: date-time
+              invoiceNumber:
+                type: string
+                description: The number of the invoice
+              reviewStatus:
+                $ref: "#/components/schemas/InvoiceReviewStatus"
+              approvedAt:
+                type: string
+                description: The date the invoice was approved
+                format: date-time
+              issuedAt:
+                type: string
+                nullable: true
+                description: The date the invoice was issued
+                format: date-time
               accountId:
                 type: string
                 description: The id of the account that the invoice is associated with
@@ -9560,9 +11378,40 @@ components:
                 type: array
                 items:
                   $ref: "#/components/schemas/LineItem"
+              payments:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InvoicePayment"
+                description: The payments recorded for the invoice, including failed and pending
+                  ones; use status to filter
               amount:
                 type: number
                 description: The total amount of the invoice
+              purchaseOrder:
+                type: string
+                description: The purchase order of the invoice
+              notes:
+                type: string
+                description: The notes (memo) of the invoice
+              contractName:
+                type: string
+                description: The name of the plan the contract of the invoice is based on
+              customFieldValues:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CustomFieldValue"
+                description: The custom field values of the invoice's customer and contract.
+                  Customer field names are prefixed with customer_ and contract
+                  field names with contract_.
+              externalIntegration:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InvoiceIntegration"
+                description: External systems the invoice was exported to. Each entry carries
+                  the provider, the id of the invoice in that system and, when
+                  available, its document number there. An empty list means the
+                  invoice was not exported; the field is omitted when the lookup
+                  is temporarily unavailable.
               isTrial:
                 type: boolean
                 description: Whether the invoice belongs to a trial contract
@@ -9580,9 +11429,12 @@ components:
               - revenueBreakdown
               - billingStatus
               - dueDate
+              - reviewStatus
+              - issuedAt
               - accountId
               - billingCycle
               - lineItems
+              - payments
               - amount
               - isTrial
               - id
@@ -9598,6 +11450,130 @@ components:
         - invoices
         - total
         - hasMore
+    RecordInvoicePaymentRequest:
+      type: object
+      properties:
+        date:
+          type: string
+          description: When the payment was received, as an ISO 8601 date-time. Defaults
+            to the time of the request.
+          format: date-time
+        paymentMethod:
+          type: string
+          description: The method the payment was made with, for example "Wire transfer"
+        transactionId:
+          type: string
+          description: The reference of the payment in the system it was made through, for
+            example a bank reference. It can be used once per invoice.
+        note:
+          type: string
+          description: A free-text note stored with the payment
+        paymentMethodId:
+          type: string
+          description: The id of the payment method in your connected accounting system.
+            Used when the payment is exported there.
+        depositTo:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            integration:
+              type: string
+              enum:
+                - NetSuite
+                - QuickBooks
+                - Morning
+                - Xero
+          required:
+            - name
+          description: "The deposit account in your connected accounting system that the
+            payment is deposited to: its id, its name and the integration it
+            belongs to. Used when the payment is exported there."
+        amount:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: The amount received, in the currency of the invoice. It must be
+            greater than 0 and may be lower than what is still owed.
+        idempotencyKey:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: A unique value you generate for this payment, up to 255 characters.
+            Send the same value when you retry a request so that the payment is
+            recorded only once.
+      required:
+        - amount
+        - idempotencyKey
+    RecordInvoicePaymentResponse:
+      type: object
+      properties:
+        invoice:
+          allOf:
+            - $ref: "#/components/schemas/Invoice"
+            - description: The invoice as it is after the payment was recorded
+      required:
+        - invoice
+    ReissueInvoiceResponse:
+      type: object
+      properties:
+        invoice:
+          allOf:
+            - $ref: "#/components/schemas/Invoice"
+            - description: The original invoice after the reissue. It is now cancelled.
+        replacementInvoiceId:
+          type: string
+          nullable: true
+          description: The id of the replacement invoice. For a manually created invoice
+            it is returned by the call that reissues it, and only by that call.
+            For an invoice generated from a contract it is null while the
+            replacement is still being generated. A later call returns it once
+            the replacement exists and can be matched to this invoice; if it
+            cannot be matched, the call returns null and asks again for the
+            replacement to be generated.
+      required:
+        - invoice
+        - replacementInvoiceId
+    UpdateInvoiceDueDateRequest:
+      type: object
+      properties:
+        dueDate:
+          type: string
+          description: The new due date, as an ISO 8601 date-time. A date without a time
+            is read as midnight UTC.
+          format: date-time
+      required:
+        - dueDate
+    UpdateInvoiceDueDateResponse:
+      type: object
+      properties:
+        invoice:
+          allOf:
+            - $ref: "#/components/schemas/Invoice"
+            - description: The invoice with its updated due date
+      required:
+        - invoice
+    UpdateInvoiceIssueDateRequest:
+      type: object
+      properties:
+        issuedAt:
+          type: string
+          description: The new issue date, as an ISO 8601 date-time. A date without a time
+            is read as midnight UTC.
+          format: date-time
+      required:
+        - issuedAt
+    UpdateInvoiceIssueDateResponse:
+      type: object
+      properties:
+        invoice:
+          allOf:
+            - $ref: "#/components/schemas/Invoice"
+            - description: The invoice with its updated issue date and recalculated due date
+      required:
+        - invoice
     GetProductConsumptionResponse:
       type: object
       properties:
@@ -9662,7 +11638,7 @@ components:
           description: Unique identifier for tracing the submission through the system
         idempotencyKey:
           type: string
-          pattern: ^vayu-\S{24}-\S{24}-\S{24}-[^-\s]+-[^-\s]+-\d{13}$
+          pattern: ^vayu-\S{24}-\S{24}-\S{24}-[^\s-]+-[^\s-]+-\d{13}$
           description: Key used to ensure the submission is processed exactly once
         meterDimension:
           type: string
@@ -10844,6 +12820,54 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/GetInvoiceResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+    delete:
+      tags:
+        - invoices
+      operationId: deleteInvoice
+      description: Delete a Invoice by id.
+      summary: Delete Invoice
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/DeleteInvoiceResponse"
         "400":
           description: Bad Request
           content:
@@ -12542,6 +14566,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/InternalServerErrorResponse"
+  /customers/{customerId}/quantities:
+    get:
+      tags:
+        - customers
+      operationId: getCustomerQuantities
+      description: Use this endpoint to get the number of seats a customer is billed
+        for in the current billing period of each subscription product whose
+        seats are measured by a meter. The quantity is calculated live with the
+        rule invoices use — the higher of the seats on the contract and the peak
+        usage of the period so far — so it is up to date before the next invoice
+        exists and after the invoice of the period was approved.
+      summary: Get customer quantities
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.customers.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/CustomerId"
+          required: true
+          in: path
+          name: customerId
+      responses:
+        "200":
+          $ref: "#/components/responses/GetCustomerQuantitiesResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
   /contracts/integration/{integrationType}/{integrationId}:
     get:
       tags:
@@ -12704,6 +14782,278 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/InternalServerErrorResponse"
+  /catalogProducts/name/{name}:
+    get:
+      tags:
+        - catalog-products
+      operationId: getCatalogProductByName
+      description: Use this endpoint to get a specific catalog product using its name.
+      summary: Get catalog product by name
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.catalog-products.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/Name"
+          required: true
+          in: path
+          name: name
+      responses:
+        "200":
+          $ref: "#/components/responses/GetCatalogProductByNameResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /catalogProducts/integration/{integrationType}/{integrationId}:
+    get:
+      tags:
+        - catalog-products
+      operationId: getCatalogProductByIntegrationId
+      description: Use this endpoint to get a specific catalog product using its
+        integration provider and identifier.
+      summary: Get catalog product by integration id
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.catalog-products.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/IntegrationProviders"
+          required: true
+          in: path
+          name: integrationType
+        - schema:
+            $ref: "#/components/schemas/IntegrationId"
+          required: true
+          in: path
+          name: integrationId
+      responses:
+        "200":
+          $ref: "#/components/responses/GetCatalogProductByIntegrationIdResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /meters/name/{name}:
+    get:
+      tags:
+        - meters
+      operationId: getMeterByName
+      description: Use this endpoint to get a specific meter using its name.
+      summary: Get meter by name
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.meters.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/Name"
+          required: true
+          in: path
+          name: name
+      responses:
+        "200":
+          $ref: "#/components/responses/GetMeterByNameResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /meters/integration/{integrationType}/{integrationId}:
+    get:
+      tags:
+        - meters
+      operationId: getMeterByIntegrationId
+      description: Use this endpoint to get a specific meter using its integration
+        provider and identifier.
+      summary: Get meter by integration id
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.meters.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/IntegrationProviders"
+          required: true
+          in: path
+          name: integrationType
+        - schema:
+            $ref: "#/components/schemas/IntegrationId"
+          required: true
+          in: path
+          name: integrationId
+      responses:
+        "200":
+          $ref: "#/components/responses/GetMeterByIntegrationIdResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /invoices/{invoiceId}/cancel:
+    post:
+      tags:
+        - invoices
+      operationId: cancelInvoice
+      description: |-
+        Use this endpoint to cancel an invoice.
+            Only an approved invoice with no payments recorded can be cancelled.
+            Cancelling an invoice cannot be undone.
+      summary: Cancel an invoice
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/CancelInvoiceResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRefusedErrorResponse"
+        "424":
+          description: Failed Dependency
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FailedDependencyErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
   /invoices/{invoiceId}/payment-status:
     get:
       tags:
@@ -12806,6 +15156,268 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /invoices/{invoiceId}/payments:
+    post:
+      tags:
+        - invoices
+      operationId: recordInvoicePayment
+      description: >-
+        Use this endpoint to record a payment on an approved invoice.
+            Provide the amount and an idempotencyKey in the request body.
+            Partial payments are allowed. When the amount is higher than what is still owed, the invoice is marked as paid and the excess is added as a credit to the customer.
+            That credit is not exported as a credit memo to a connected accounting system.
+            The idempotencyKey makes a retry safe: repeating a request with the same key and the same body does not record a second payment, and the same key with a different body is rejected.
+            An idempotencyKey is remembered for 24 hours.
+            A request whose transactionId is already recorded on the invoice is refused.
+            If a request with the same idempotencyKey is still being processed or ended without a result, the answer is a conflict: retry after a short delay, and if the answer stays the same, read the invoice to check whether the payment was recorded and, if it was not, send the request again with a new idempotencyKey.
+            A recorded payment cannot be edited or deleted through the API.
+      summary: Record a payment on an invoice
+      security:
+        - BearerAuthorizer: []
+      requestBody:
+        $ref: "#/components/requestBodies/RecordInvoicePaymentRequest"
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/RecordInvoicePaymentResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRefusedErrorResponse"
+        "422":
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnprocessableEntityErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /invoices/{invoiceId}/reissue:
+    post:
+      tags:
+        - invoices
+      operationId: reissueInvoice
+      description: >-
+        Use this endpoint to reissue an invoice: the original invoice is
+        cancelled and a replacement is produced.
+            Only an approved invoice with no payments or credits applied that is not linked to a parent or child invoice can be reissued.
+            The original invoice is cancelled and cannot be restored.
+            For a manually created invoice, the replacement is created right away and its id is returned in replacementInvoiceId by this call only. Store it, because calling this endpoint again for that invoice is refused.
+            For an invoice generated from a contract, replacementInvoiceId is null at first because the replacement is generated shortly after the request. Calling this endpoint again returns the replacement's id once it exists and can be matched to this invoice; otherwise it returns null and asks again for the replacement to be generated.
+            A replacement can be read through GET /invoices/{invoiceId} only once it has finished calculating, because invoices that are still being calculated are not returned.
+            Invoice reissue must be enabled for your account.
+      summary: Reissue an invoice
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/ReissueInvoiceResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRefusedErrorResponse"
+        "424":
+          description: Failed Dependency
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FailedDependencyErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /invoices/{invoiceId}/due-date:
+    put:
+      tags:
+        - invoices
+      operationId: updateInvoiceDueDate
+      description: >-
+        Use this endpoint to change the due date of an invoice.
+            Provide the new dueDate in the request body.
+            The due date of an invoice that is already paid or cancelled cannot be changed.
+      summary: Update the due date of an invoice
+      security:
+        - BearerAuthorizer: []
+      requestBody:
+        $ref: "#/components/requestBodies/UpdateInvoiceDueDateRequest"
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/UpdateInvoiceDueDateResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /invoices/{invoiceId}/issue-date:
+    put:
+      tags:
+        - invoices
+      operationId: updateInvoiceIssueDate
+      description: >-
+        Use this endpoint to change the issue date of an invoice.
+            Provide the new issuedAt date in the request body.
+            The issue date can only be changed before the invoice is approved.
+            Changing it recalculates the due date from the invoice's payment terms.
+      summary: Update the issue date of an invoice
+      security:
+        - BearerAuthorizer: []
+      requestBody:
+        $ref: "#/components/requestBodies/UpdateInvoiceIssueDateRequest"
+      x-required-scope: vayu.invoices.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/InvoiceId"
+          required: true
+          in: path
+          name: invoiceId
+      responses:
+        "200":
+          $ref: "#/components/responses/UpdateInvoiceIssueDateResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRefusedErrorResponse"
         "429":
           description: Too Many Requests
           content:
