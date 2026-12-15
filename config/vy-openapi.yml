@@ -560,6 +560,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/GetCustomerQuantitiesResponse"
+    CreateCustomerPortalLinkResponse:
+      description: RequestSuccess
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/CreateCustomerPortalLinkResponse"
     GetContractByIntegrationIdResponse:
       description: Response contains the contract matching the provided integration id
       content:
@@ -9683,6 +9689,16 @@ components:
             none.
       required:
         - quantities
+    CreateCustomerPortalLinkResponse:
+      type: object
+      properties:
+        url:
+          type: string
+          description: "The customer portal link. It opens the customer portal without a
+            login. The link is stable: repeated calls return the same link, and
+            a new link is returned only after the previous one was revoked."
+      required:
+        - url
     GetContractByIntegrationIdResponse:
       type: object
       properties:
@@ -14590,6 +14606,58 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/GetCustomerQuantitiesResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /customers/{customerId}/portal-link:
+    post:
+      tags:
+        - customers
+      operationId: createCustomerPortalLink
+      description: >-
+        Use this endpoint to get the link to a customer's portal.
+            The link opens the customer portal without a login.
+            Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+      summary: Get a customer portal link
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.customers.write
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/CustomerId"
+          required: true
+          in: path
+          name: customerId
+      responses:
+        "200":
+          $ref: "#/components/responses/CreateCustomerPortalLinkResponse"
         "400":
           description: Bad Request
           content:
